@@ -1,0 +1,99 @@
+patients = {}
+def add_patient(pid, name, age, disease):
+patients[pid] = {
+       "NAME": name,
+        "AGE": age,
+        "DISEASE": disease,
+        "DOCTOR": "Not Assigned",
+        "Days": 0,
+        "Bill": 0
+    }
+    return "Patient Added Successfully"
+def assign_doctor(pid, doctor):
+    if pid in patients:
+        patients[pid]["DOCTOR"] = doctor
+        return "Doctor Assigned Successfully"
+    else:
+        return "Patient ID Not Found"
+def generate_bill(pid, days, room_charge, medicine_charge):
+    if pid in patients:
+        bill = (days * room_charge) + medicine_charge
+        patients[pid]["Days"] = days
+        patients[pid]["Bill"] = bill
+        return bill
+    Else:
+return "Patient ID Not Found"
+def display_patient(pid):
+    if pid in patients:
+        return patients[pid]
+    else:
+        return "Patient ID Not Found"
+def discharge_patient(pid):
+    if pid in patients:
+        del patients[pid]
+        return "Patient Discharged Successfully"
+    else:
+        return "Patient ID Not Found"
+NEXT FILE
+import hospital
+
+
+while True:
+    print("\n--- HOSPITAL MANAGEMENT SYSTEM ---")
+    print("1. Add Patient:")
+    print("2. Assign Doctor:")
+    print("3. Generate Bill:")
+    print("4. Display Patient Details:")
+    print("5. Discharge Patient:")
+    print("6. Exit")
+
+
+    choice = int(input("Enter Your Choice: "))
+
+
+    if choice == 1:
+        pid = input("Enter Patient ID: ")
+        name = input("Enter Patient Name: ")
+        age = int(input("Enter Age: "))
+        disease = input("Enter Disease: ")
+
+
+        print(hospital.add_patient(pid, name, age, disease))
+
+
+    elif choice == 2:
+        pid = input("Enter Patient ID: ")
+        doctor = input("Enter Doctor Name: ")
+
+
+        print(hospital.assign_doctor(pid, doctor))
+
+
+    elif choice == 3:
+        pid = input("Enter Patient ID: ")
+        days = int(input("Enter Number of Days: "))
+        room_charge = float(input("Enter Room Charge Per Day: "))
+        medicine_charge = float(input("Enter Medicine Charge: "))
+
+
+        print("Total Bill:", hospital.generate_bill(
+            pid, days, room_charge, medicine_charge))
+
+
+    elif choice == 4:
+        pid = input("Enter Patient ID: ")
+        print(hospital.display_patient(pid))
+
+
+    elif choice == 5:
+        pid = input("Enter Patient ID: ")
+        print(hospital.discharge_patient(pid))
+
+
+    elif choice == 6:
+        print("Thank You!")
+        break
+
+
+    else:
+        print("Invalid Choice!")
