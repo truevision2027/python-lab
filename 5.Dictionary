@@ -1,0 +1,25 @@
+student = {
+    "name": "Aarav",
+    "age": 20,
+    "course": "Computer Science"
+}
+print("Initial Dictionary:", student)
+
+
+print("Name:", student["name"])
+print("Grade (using get):", student.get("grade", "Not Assigned")) 
+
+
+student["grade"] = "A"      
+student["age"] = 21         
+print("After Add/Update:", student)
+
+
+removed_course = student.pop("course")  
+print("Removed Course:", removed_course)
+
+
+print("\nFinal Student Details:")
+for key, value in student.items():
+    print(f"{key}: {value}")
+
